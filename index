@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Survey Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .frame {
+            border: 5px double white;
+            padding: 15px;
+            width: 500px;
+            margin: 40px auto;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .container {
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            animation: fade 1s ease-in;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(to right, purple, blue);
+            color: white;
+            padding: 12px;
+            border-radius: 12px 12px 0 0;
+            margin-bottom: 10px;
+        }
+
+        .header img {
+            width: 50px;
+        }
+
+        h2 {
+            text-align: center;
+            color: purple;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: purple;
+            box-shadow: 0 0 12px lightblue;
+            transform: scale(1.03);
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(to right, blue, purple);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: linear-gradient(to right, purple, blue);
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .stars input {
+            display: none;
+        }
+
+        .stars label {
+            font-size: 25px;
+            color: gray;
+            cursor: pointer;
+        }
+
+        .stars input:checked ~ label {
+            color: gold;
+        }
+
+        .stars label:hover,
+        .stars label:hover ~ label {
+            color: gold;
+        }
+
+        @keyframes fade {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+
+    <script>
+        function showMessage() {
+            alert("✅ Thank You! Your response has been submitted.");
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="frame">
+
+    <div class="header">
+        <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
+        <h3>Student Feedback System</h3>
+    </div>
+
+    <div class="container">
+        <h2>Online Survey Form</h2>
+
+        <form onsubmit="showMessage()">
+
+            <label>Name:</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Age:</label>
+            <input type="number" placeholder="Enter your age">
+
+            <label>Email:</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Mobile:</label>
+            <input type="tel" placeholder="Enter your number">
+
+            <label>Gender:</label><br>
+            <input type="radio" name="gender"> Male
+            <input type="radio" name="gender"> Female <br><br>
+
+            <label>Course:</label>
+            <select>
+                <option>CM (Computer Engineering)</option>
+                <option>IF (Information Technology)</option>
+                <option>ET (Electronics & Telecommunication)</option>
+                <option>ME (Mechanical)</option>
+                <option>CE (Civil)</option>
+            </select>
+
+            <label>College Name:</label>
+            <input type="text" placeholder="Enter your college name">
+
+            <label>City:</label>
+            <input type="text" placeholder="Enter your city">
+
+            <label>Passout Year:</label>
+            <input type="number" placeholder="Enter passout year">
+
+            <label>Father's Occupation:</label>
+            <input type="text" placeholder="Enter father's occupation">
+
+            <label>Mother's Occupation:</label>
+            <input type="text" placeholder="Enter mother's occupation">
+
+            <label>Rate Us:</label>
+
+            <div class="stars">
+                <input type="radio" name="rating" id="star5"><label for="star5">★</label>
+                <input type="radio" name="rating" id="star4"><label for="star4">★</label>
+                <input type="radio" name="rating" id="star3"><label for="star3">★</label>
+                <input type="radio" name="rating" id="star2"><label for="star2">★</label>
+                <input type="radio" name="rating" id="star1"><label for="star1">★</label>
+            </div>
+
+            <label>Feedback:</label>
+            <textarea placeholder="Write your feedback"></textarea>
+
+            <button type="submit">Submit</button>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
